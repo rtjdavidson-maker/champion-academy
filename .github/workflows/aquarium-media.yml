@@ -1,0 +1,37 @@
+name: Import aquarium photographs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Download and validate curated photos
+        run: |
+          python - <<'PY'
+          import json, hashlib, urllib.request, urllib.parse, io
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          folder = Path('media/aquarium')
+          for item in json.loads((folder/'sources.json').read_text()):
+              name = item['file'].replace(' ', '_')
+              digest = hashlib.md5(name.encode()).hexdigest()
+              url = 'https://upload.wikimedia.org/wikipedia/commons/'+digest[0]+'/'+digest[:2]+'/'+urllib.parse.quote(name)
+              req = urllib.request.Request(url, headers={'User-Agent':'ChampionAcademyMedia/1.0 (https://github.com/rtjdavidson-maker/champion-academy)'})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  data = response.read(20000001)
+              if len(data)>20000000: raise ValueError('Image too large')
+              im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB')
+              im.thumbnail((960,960))
+              im.save(folder/(item['id']+'.jpg'), quality=85, optimize=True)
+          PY
+      - name: Commit image assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/aquarium/*.jpg
+          git diff --cached --quiet || git commit -m "Publish curated aquarium photographs"
+          git push
