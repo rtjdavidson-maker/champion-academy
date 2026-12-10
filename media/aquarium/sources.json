@@ -1,0 +1,42 @@
+[
+  {
+    "id": "clownfish",
+    "file": "Common Clownfish.jpg",
+    "author": "Bart de Goeij",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Clownfish.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "turtle",
+    "file": "Green-sea-turtle.jpg",
+    "author": "David Vogel / USFWS",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "id": "shark",
+    "file": "Carcharodon carcharias.jpg",
+    "author": "Sharkdiver.com",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Carcharodon_carcharias.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "id": "octopus",
+    "file": "Octopus Vulgaris.jpg",
+    "author": "Theasereje",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "goldfish",
+    "file": "Red Goldfish in Aquarium.jpg",
+    "author": "Pauk",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Goldfish_in_Aquarium.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]
