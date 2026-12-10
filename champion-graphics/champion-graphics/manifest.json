@@ -1,0 +1,17 @@
+{
+  "worlds": {
+    "campus": "champion-graphics/worlds/campus.webp",
+    "mathematics": "champion-graphics/worlds/mathematics.webp",
+    "literacy": "champion-graphics/worlds/literacy.webp",
+    "science": "champion-graphics/worlds/science.webp",
+    "technology": "champion-graphics/worlds/technology.webp",
+    "wildlife": "champion-graphics/worlds/wildlife.webp",
+    "ocean": "champion-graphics/worlds/ocean.webp",
+    "space": "champion-graphics/worlds/space.webp",
+    "business": "champion-graphics/worlds/business.webp",
+    "languages": "champion-graphics/worlds/languages.webp",
+    "civics": "champion-graphics/worlds/civics.webp",
+    "music-sports": "champion-graphics/worlds/music-sports.webp"
+  },
+  "professor": "champion-graphics/characters/professor-discovery-champion.webp"
+}
