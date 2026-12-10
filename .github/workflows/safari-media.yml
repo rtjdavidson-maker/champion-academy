@@ -1,0 +1,55 @@
+name: Import photo safari library
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow requests
+      - name: Import licensed photographs
+        run: |
+          python - <<'PY'
+          import requests, io, json, re, html
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='ChampionAcademyMedia/1.0 (https://github.com/rtjdavidson-maker/champion-academy)'
+          folder=Path('media/safari')
+          folder.mkdir(parents=True,exist_ok=True)
+          topics=['African elephant','Giraffe','Polar bear','Amazon rainforest','Mount Everest','Sunflower','Earth','Moon','Triceratops']
+          manifest={}
+          def clean(x): return html.unescape(re.sub('<[^>]+>','',x or '')).strip()
+          for i,topic in enumerate(topics):
+              try:
+                  r=s.get('https://en.wikipedia.org/w/api.php',params={'action':'query','titles':topic,'redirects':1,'prop':'pageimages','piprop':'name','format':'json'},timeout=30)
+                  r.raise_for_status()
+                  name=next(iter(r.json()['query']['pages'].values()))['pageimage']
+                  r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':960,'format':'json'},timeout=30)
+                  r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0]
+                  meta=info['extmetadata']
+                  license=clean(meta.get('LicenseShortName',{}).get('value'))
+                  if not (license in ['Public domain','CC0','CC0 1.0'] or re.fullmatch(r'CC BY(?:-SA)? [0-9.]+',license)): raise ValueError('Unapproved license '+license)
+                  author=clean(meta.get('Artist',{}).get('value'))
+                  if not author: raise ValueError('Missing attribution')
+                  r=s.get(info.get('thumburl',info['url']),timeout=60)
+                  r.raise_for_status()
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert('RGB')
+                  im.thumbnail((960,960))
+                  im.save(folder/(str(i)+'.jpg'),quality=85,optimize=True)
+                  manifest[str(i)]={'topic':topic,'author':author,'license':license,'source':info['descriptionurl'],'license_url':meta.get('LicenseUrl',{}).get('value','')}
+              except Exception as e:
+                  print(topic,repr(e))
+          if len(manifest)!=len(topics): raise SystemExit('Incomplete library: '+str(len(manifest))+'/9. No assets published.')
+          (folder/'credits.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          PY
+      - name: Publish validated library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/safari
+          git diff --cached --quiet || git commit -m "Publish licensed photo safari library"
+          git push
