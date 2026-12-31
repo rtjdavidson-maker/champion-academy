@@ -1,0 +1,68 @@
+/* The original Professor illustration stays intact. The digital screen is
+   animated as a separate, lightweight CSS layer within the portrait. */
+#pd2-dock{position:fixed;right:14px;bottom:14px;z-index:1100;width:min(390px,calc(100vw - 28px));font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142f48;pointer-events:none}
+#pd2-dock *{box-sizing:border-box}
+#pd2-panel,#pd2-launcher{pointer-events:auto}
+#pd2-panel[hidden],#pd2-dock [hidden]{display:none!important}
+#pd2-panel{background:#f7fbff;border:1px solid #b7d4e7;border-radius:22px;box-shadow:0 16px 60px #051a37a0;overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);padding:12px;scrollbar-color:#9cb9cf #e9f2fa}
+#pd2-dock button{font:700 13px/1.25 system-ui,sans-serif;min-height:44px;border:1px solid #c4d6e7;border-radius:12px;padding:9px 10px;margin:0;color:#173a59;background:white;cursor:pointer;white-space:normal;transition:none}
+#pd2-dock button:focus-visible,#pd2-dock select:focus-visible,#pd2-dock input:focus-visible,#pd2-dock summary:focus-visible{outline:3px solid #1f83c9;outline-offset:2px}
+#pd2-dock button:disabled{opacity:.55;cursor:default}
+#pd2-dock .pd2-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px;gap:8px}
+.pd2-top strong{font-size:20px;display:block;line-height:1.2;color:#173c66}
+.pd2-top span{font-size:12px;color:#59748c}
+#pd2-dock .pd2-top button{font-size:18px;width:40px;min-height:40px;padding:4px}
+.pd2-portrait{width:100%;aspect-ratio:1199/725;overflow:hidden;border-radius:15px;background:#123253;isolation:isolate;position:relative}
+.pd2-art{position:relative;width:100%;aspect-ratio:1199/1312}
+.pd2-art img{display:block;width:100%;height:auto}
+.pd2-face{position:absolute;left:29.4%;top:11.7%;width:32.2%;height:18.5%;overflow:hidden;clip-path:polygon(0% 39%,6% 20%,17% 9%,31% 3%,43% 6%,50% 12%,60% 13%,73% 4%,85% 0%,94% 13%,100% 34%,100% 68%,93% 82%,76% 95%,53% 100%,29% 98%,11% 90%,2% 73%);background:radial-gradient(ellipse at 50% 62%,#062d3c,#041621 59%,#071521 88%);box-shadow:inset 0 0 20px #001a2a;filter:saturate(1.08)}
+.pd2-face:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#062c4240 2px 3px);opacity:.23}
+.pd2-eye{position:absolute;height:43%;width:28%;border-radius:49% 50% 48% 50%;background:radial-gradient(ellipse at 48% 47%,#1cb9dc 20%,#62edff 55%,#26cce4 75%);box-shadow:0 0 14px #24dffd85,inset 0 0 6px #8df7ff;transform:scaleY(1);transform-origin:50% 50%;animation:pd2-blink 6.7s infinite;transition:border-radius .16s,transform .16s,background .16s}
+.pd2-eye.left{left:15%;top:32%}
+.pd2-eye.right{right:12%;top:25%;height:41%;width:25%}
+.pd2-eye b{display:block;position:absolute;width:53%;height:60%;left:24%;top:22%;background:#082031;border-radius:50%;box-shadow:inset 0 0 5px #0c5277}
+.pd2-eye b:after{content:"";position:absolute;top:13%;right:8%;width:25%;height:25%;border-radius:50%;background:#d6ffff;box-shadow:0 0 5px #adffff}
+.pd2-brow{position:absolute;width:22%;height:9%;border-radius:50% 50% 0 0;border-top:3px solid #64f0ff;filter:drop-shadow(0 0 3px #44e6fe);transition:transform .25s}
+.pd2-brow.left{left:16%;top:17%;transform:rotate(-12deg)}
+.pd2-brow.right{right:13%;top:10%;transform:rotate(13deg)}
+.pd2-mouth{position:absolute;left:47%;top:74%;width:17%;height:12%;border-radius:8% 8% 50% 50%;background:#56edff;box-shadow:0 0 9px #07cdff9c;transition:width .09s,height .09s,border-radius .09s,transform .09s}
+.pd2-face[data-mouth=closed] .pd2-mouth{height:3%;border-radius:30%;transform:translateY(4px);width:16%}
+.pd2-face[data-mouth=round] .pd2-mouth{width:11%;height:19%;border-radius:50%;transform:translate(-1%, -12%)}
+.pd2-face[data-mouth=open] .pd2-mouth{width:20%;height:18%;border-radius:30% 30% 53% 53%}
+.pd2-face[data-mouth=wide] .pd2-mouth{width:25%;height:8%;border-radius:25% 25% 50% 50%;transform:translateX(-8%)}
+.pd2-face[data-mouth=small] .pd2-mouth{width:13%;height:7%;border-radius:40%;transform:translateY(2px)}
+.pd2-face[data-mood=thinking] .pd2-brow.left{transform:translateY(-3px) rotate(-24deg)}
+.pd2-face[data-mood=thinking] .pd2-eye b{transform:translate(12%,-9%)}
+.pd2-face[data-mood=encouraging] .pd2-brow.left{transform:rotate(16deg)}
+.pd2-face[data-mood=encouraging] .pd2-brow.right{transform:rotate(-13deg)}
+.pd2-face[data-mood=celebrate] .pd2-eye{background:radial-gradient(ellipse,#adffff,#58efff 60%,#0bc4ed);box-shadow:0 0 17px #78ffff}
+.pd2-face[data-mood=celebrate][data-speaking=false] .pd2-mouth{width:24%;height:16%;transform:translateX(-8%)}
+.pd2-face[data-mood=calm][data-speaking=false] .pd2-mouth{height:7%;border-radius:30% 30% 50% 50%}
+@keyframes pd2-blink{0%,45%,49%,91%,95%,100%{transform:scaleY(1)}47%,93%{transform:scaleY(.07)}}
+.pd2-context{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#285d8b;margin:10px 0 6px}
+.pd2-context [data-mood-label]{white-space:nowrap;background:#dff2f8;color:#1b6c81;border-radius:999px;padding:4px 9px}
+.pd2-caption{background:white;border:1px solid #d3e0ed;border-radius:12px;padding:11px;max-height:145px;overflow:auto;font-size:15px;line-height:1.55;min-height:74px;white-space:pre-wrap}
+.pd2-word-active{background:#ffdf7a;border-radius:3px;color:#2d351d}
+.pd2-status{font-size:12px;min-height:16px;margin:5px 2px 9px;color:#516c83}
+.pd2-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#pd2-dock .pd2-primary{background:#1c5b9a;color:#fff;border-color:#1c5b9a}
+.pd2-plan,.pd2-quiz{background:#e7f3f8;border:1px solid #c5dce9;border-radius:13px;padding:10px;margin-top:9px}
+.pd2-plan p,.pd2-quiz p{margin:5px 0 8px;font-size:13px;color:#36546c}
+.pd2-plan button{width:100%}
+.pd2-quiz button{display:block;width:100%;text-align:left;margin-top:6px!important}
+#pd2-dock details{margin:9px 0 0;padding:10px;background:#fff;border:1px solid #d1e0ed;border-radius:12px;box-shadow:none;line-height:1.4}
+#pd2-dock summary{font-size:13px;color:#224c76;cursor:pointer}
+#pd2-dock details label{display:grid;gap:5px;font-size:12px;font-weight:700;margin:9px 0}
+#pd2-dock details select{font:inherit;margin:0;min-height:40px;width:100%;color:#214761;background:#fff;border:1px solid #b6ccdf;padding:5px;border-radius:8px}
+#pd2-dock input[type=range]{width:100%;min-height:30px;margin:0;padding:0;accent-color:#2465a2}
+#pd2-dock .pd2-check{display:flex;align-items:center;gap:8px}
+#pd2-dock input[type=checkbox]{margin:0;min-height:0;accent-color:#245fa5;width:19px;height:19px}
+#pd2-dock details small{font-size:11px;line-height:1.4;color:#61798b}
+#pd2-dock details p{font-size:13px;margin:8px 0}
+#pd2-dock #pd2-launcher{display:flex;gap:10px;align-items:center;margin:8px 0 0 auto;padding:8px 12px 8px 8px;min-height:62px;color:white;background:linear-gradient(125deg,#123459,#235e81);border:1px solid #8ed0ef;border-radius:18px;box-shadow:0 8px 24px #001b3d66;text-align:left;font-size:14px}
+#pd2-launcher small{display:block;color:#c6e7fa;font-size:11px;margin-top:2px;max-width:220px}
+.pd2-mini{width:45px;height:45px;flex:0 0 45px;border-radius:11px;overflow:hidden;background:#335c85;position:relative}
+.pd2-mini img{position:absolute;width:111px;max-width:none;height:auto;left:-27px;top:-5px}
+#pd2-dock #pd2-launcher[data-speaking=true]{box-shadow:0 0 0 3px #5bedfca0,0 8px 24px #001b3d66}
+@media(max-width:600px){#pd2-dock{right:9px;bottom:9px;width:min(366px,calc(100vw - 18px))}#pd2-panel{max-height:calc(100dvh - 86px)}#pd2-dock #pd2-launcher{font-size:12px;padding:5px 8px;min-height:50px;gap:6px}#pd2-dock #pd2-launcher small{font-size:10px;max-width:142px}.pd2-mini{width:35px;height:35px;flex-basis:35px}.pd2-mini img{width:90px;left:-23px}.pd2-portrait{aspect-ratio:1199/620}}
+@media(prefers-reduced-motion:reduce){.pd2-eye{animation:none}.pd2-eye,.pd2-brow,.pd2-mouth{transition:none}.pd2-face[data-speaking=true] .pd2-mouth{transform:none}}
