@@ -42,7 +42,7 @@ const assert=require('node:assert/strict');
    assert.equal(await page.locator('.pd2-face').getAttribute('data-speaking'),'false');
    await page.locator('.pd2-settings summary').click();
    assert.equal(await page.locator('[data-voice] option').count(),1);
-   await page.locator('[data-rate]').fill('.81');
+   await page.locator('[data-rate]').fill('0.81');
    assert.equal(await page.evaluate(()=>localStorage.getItem('academy-professor-rate')),'0.81');
    await page.locator('[data-pd=close]').click();
    await page.locator('#nav button').first().click();
