@@ -1,0 +1,52 @@
+/* Scoped so existing Academy lessons keep their own appearance. */
+.ps-studio{color:#172d49;max-width:100%;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ps-studio *{box-sizing:border-box}
+.ps-studio h2,.ps-studio h3,.ps-studio p{margin:0}
+.ps-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ps-studio .ps-intro h2{font-size:clamp(24px,4vw,34px);color:#173c6d!important}
+.ps-intro p{color:#52637b;margin-top:4px}
+.ps-studio button,.ps-studio select,.ps-studio input{font:inherit}
+.ps-studio button:not(.ps-key){border:1px solid #c7d4e5;border-radius:12px;min-height:44px;padding:10px 15px;margin:0;color:#19395e;background:#fff;font-weight:700;cursor:pointer}
+.ps-studio button[data-action=demo]{background:#1d5bbc;color:white;border-color:#1d5bbc}
+.ps-studio button[data-action=guided]{background:#f7d05b;border-color:#d8a824;color:#3b2d0e}
+.ps-studio button:disabled{opacity:.5;cursor:default}
+.ps-studio button:focus-visible,.ps-studio select:focus-visible,.ps-studio input:focus-visible{outline:3px solid #3974cb;outline-offset:3px}
+.ps-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;align-items:start;padding:16px;background:#e9f1fc;border-radius:16px}
+.ps-studio label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700;margin:0!important}
+.ps-controls output{font-weight:750;color:#28579b}
+.ps-studio select{margin:0;min-height:44px;width:100%;max-width:100%;padding:8px;background:white;color:#17314e;border:1px solid #a9bed6;border-radius:10px}
+.ps-studio input[type=range]{width:100%;margin:0;padding:0;min-height:28px;accent-color:#2562bb}
+.ps-modes{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.ps-feedback{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #cddced;border-radius:14px;padding:13px 15px}
+.ps-feedback strong{font-size:18px;display:block;color:#1c4889}
+.ps-feedback p,.ps-counter{font-size:13px;color:#52637b}
+.ps-counter{width:155px;display:grid;gap:5px}
+.ps-counter progress{width:100%;height:9px;accent-color:#30a987}
+.ps-scorehead,.ps-keyhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.ps-scorehead h3{font-size:19px;color:#18324e!important}
+.ps-scorehead span,.ps-keyhead span{font-size:12px;color:#53667a}
+.ps-score{max-height:250px;overflow-y:auto;overscroll-behavior:contain;background:white;border:1px solid #cfdbeb;border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ps-studio .ps-score svg{width:100%;height:auto;max-height:none!important;display:block}
+.ps-note{color:#233447}.ps-note-bg{fill:transparent}.ps-half{fill:white;stroke:currentColor;stroke-width:2}.ps-quarter{fill:currentColor}
+.ps-note.ps-done{color:#77968d}.ps-note.ps-current{color:#1649ae}.ps-note.ps-current .ps-note-bg{fill:#cfe4ff}.ps-note.ps-guide{color:#734a04}.ps-note.ps-guide .ps-note-bg{fill:#ffe7a1}
+.ps-keyhead label{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}.ps-keyhead select{width:auto}
+.ps-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 10px}.ps-dot.demo{background:#5caaff}.ps-dot.target{background:#f0c449}
+.ps-keyscroll{overflow-x:auto;overflow-y:hidden;background:#162235;border:5px solid #162235;border-top:12px solid #162235;border-radius:12px;padding:2px;box-shadow:0 9px 18px #172c5022}
+.ps-keyboard{position:relative;height:clamp(155px,24vw,220px);display:flex;align-items:stretch;user-select:none;-webkit-user-select:none;touch-action:none}
+.ps-studio .ps-key{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 12px/1.25 system-ui,sans-serif;gap:4px;padding:0 0 10px;margin:0;border-radius:0 0 6px 6px;cursor:pointer;touch-action:none;transition:none;transform:none!important;min-height:0;outline-offset:-3px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ps-studio .ps-white{flex:1 1 0;min-width:0;background:linear-gradient(#fff 0%,#fff 85%,#e2e8ef);border:1px solid #8794a5;border-bottom:5px solid #bac6d4;color:#28425d;z-index:1}
+.ps-studio .ps-black{position:absolute;top:0;z-index:2;width:calc(64% / var(--white-count));height:60%;transform:translateX(-50%)!important;background:linear-gradient(100deg,#25354a,#0a1220 70%);border:1px solid #060b13;border-bottom:7px solid #060b13;color:white;font-size:10px}
+.ps-key small{font-size:10px;font-weight:550;opacity:.8}
+.ps-studio .ps-key.ps-demo{background:#6bb9ff!important;color:#102d57;border-color:#2367b7;box-shadow:0 0 12px #60aaff inset}
+.ps-studio .ps-key.ps-target{background:#f9d55b!important;color:#503400;border-color:#c99722;box-shadow:0 0 12px #fff3a1 inset}
+.ps-studio .ps-key.ps-pressed{background:#54caa8!important;color:#113b30;border-bottom-width:2px;box-shadow:inset 0 3px 8px #0003}
+.ps-studio .ps-help,.ps-studio .ps-source{font-size:13px;color:#52637b;margin:12px 0 0}
+.ps-studio .ps-source a{color:#1e5aa8;display:inline!important;padding:0!important;font-size:inherit}
+@media(max-width:800px){.ps-score{grid-template-columns:1fr;max-height:250px}.ps-controls{grid-template-columns:1fr 1fr}.ps-controls label:first-child{grid-column:1/-1}}
+@media(max-width:480px){.ps-modes button:not(.ps-key){flex:1 1 45%}.ps-controls{padding:10px;gap:8px}.ps-counter{width:100%}.ps-keyboard{height:165px}}
+/* Standalone page for the older index and direct access. */
+body.ps-page{margin:0;background:radial-gradient(ellipse at 20% 0%,#d9edff,#eef4fc 65%);font:16px system-ui,sans-serif;color:#18324e}
+.ps-page main{max-width:1170px;margin:auto;padding:clamp(12px,3vw,28px)}
+.ps-page .ps-page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#17395f;color:white;padding:15px 20px;border-radius:16px;margin-bottom:14px}
+.ps-page-nav a{color:white;text-decoration:underline;font-weight:700}
+.ps-page #pianoStudioRoot{background:#f8fbff;border:1px solid #d5e0ef;border-radius:20px;padding:clamp(12px,3vw,25px);box-shadow:0 10px 28px #17395f18}
