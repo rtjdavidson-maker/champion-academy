@@ -1,0 +1,46 @@
+name: Professor Discovery tests
+on:
+  pull_request:
+    paths: ['professor-discovery*','tests/professor-discovery*','discovery-preview.html','.github/workflows/professor-discovery-tests.yml']
+  push:
+    branches: [professor-discovery-v2]
+permissions:
+  contents: read
+jobs:
+  professor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript and coaching logic
+        run: |
+          node --check professor-discovery.js
+          node tests/professor-discovery.unit.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,subprocess,tempfile
+          for m in re.finditer(r'<script(?:\s[^>]*)?>(.*?)</script>',Path('discovery-preview.html').read_text(),re.S):
+              if not m[1].strip(): continue
+              with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
+                  f.write(m[1]); f.flush(); subprocess.run(['node','--check',f.name],check=True)
+          print('Academy inline scripts valid')
+          PY
+      - name: Install test-only browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser walkthrough
+        env:
+          PROFESSOR_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 >/tmp/professor-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8765/discovery-preview.html >/dev/null && break; sleep 1; done
+          node tests/professor-discovery.spec.cjs
