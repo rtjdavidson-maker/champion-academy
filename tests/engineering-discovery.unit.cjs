@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {circuit,sample,robotProgram,robotStep,linuxShell,compileRule}=require('../engineering-discovery.js');
+let parts=sample.map(x=>({...x}));let r=circuit(parts);
+assert.ok(Math.abs(r.total-13.043)<.02);assert.ok(r.currents[2]>13);
+parts[3].closed=false;r=circuit(parts);assert.ok(r.total<.001);assert.ok(r.currents[2]<.001);
+parts[3].closed=true;parts[2]={...parts[2],a:'F4',b:'C4'};assert.ok(circuit(parts).currents[2]<.001);
+assert.equal(circuit([{type:'wire',a:'V+',b:'A1'},{type:'wire',a:'E1',b:'GND'}]).short,true);
+assert.equal(circuit([{type:'wire',a:'V+',b:'A1'},{type:'wire',a:'F1',b:'GND'}]).short,false);
+assert.ok(Math.abs(circuit([{type:'resistor',a:'V+',b:'GND',ohms:100},{type:'resistor',a:'V+',b:'GND',ohms:100}]).total-100)<.001);
+let robot={x:0,y:0,dir:2};for(let cmd of robotProgram('REPEAT 4\nFORWARD\nEND\nLEFT\nREPEAT 5\nFORWARD\nEND'))robot=robotStep(robot,cmd);
+assert.equal(robot.goal,true);assert.ok(robotStep({x:1,y:0,dir:1},'FORWARD').error);
+assert.throws(()=>robotProgram('REPEAT 2\nFORWARD'));assert.throws(()=>robotProgram('eval()'));
+const sh=linuxShell();assert.equal(sh.run('pwd'),'/home/micah');assert.match(sh.run('mkdir project'),/Created/);assert.equal(sh.run('cd project'),'/home/micah/project');assert.match(sh.run('echo hello > rover.txt'),/Saved/);assert.equal(sh.run('cat rover.txt'),'hello');assert.match(sh.run('ls'),/rover.txt/);assert.match(sh.run('sh -c id'),/Unknown/);
+assert.equal(compileRule('IF TEMP >= 28 THEN FAN ON ELSE FAN OFF',27).on,false);assert.equal(compileRule('IF TEMP >= 28 THEN FAN ON ELSE FAN OFF',28).on,true);assert.equal(compileRule('IF LIGHT < 30 THEN LED ON ELSE LED OFF',22,12).on,true);assert.throws(()=>compileRule('eval()',22));
+console.log('Engineering logic: circuit, robot, filesystem, IoT verified');

@@ -1,0 +1,36 @@
+name: Engineering and Discovery tests
+on:
+  pull_request:
+    paths: ['engineering-discovery*','tests/engineering-discovery*','media/discovery/**','discovery-preview.html','.github/workflows/engineering-discovery-tests.yml']
+permissions:
+  contents: read
+jobs:
+  labs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate logic and source
+        run: |
+          node --check engineering-discovery.js
+          node tests/engineering-discovery.unit.cjs
+          node --check tests/engineering-discovery.spec.cjs
+      - name: Install testing browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Test touch controls, simulations and actual local video playback
+        env:
+          LAB_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 >/tmp/lab-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8765/discovery-preview.html >/dev/null && break; sleep 1; done
+          node tests/engineering-discovery.spec.cjs
