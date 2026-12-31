@@ -1,0 +1,48 @@
+name: Piano Studio tests
+on:
+  pull_request:
+    paths: ['piano-studio*', 'tests/piano-studio*', 'discovery-preview.html', 'index.html', '.github/workflows/piano-studio-tests.yml']
+  push:
+    branches: [piano-studio-v1]
+permissions:
+  contents: read
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and dependency-free tests
+        run: |
+          node --check piano-studio.js
+          node tests/piano-studio.unit.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, tempfile
+          for name in ['discovery-preview.html','index.html']:
+              for i, m in enumerate(re.finditer(r'<script(?:\s[^>]*)?>(.*?)</script>',Path(name).read_text(),re.S)):
+                  if not m[1].strip(): continue
+                  with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
+                      f.write(m[1]); f.flush()
+                      subprocess.run(['node','--check',f.name],check=True)
+              print(name, 'inline scripts valid')
+          PY
+      - name: Install test-only browser tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser functionality tests
+        env:
+          PIANO_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 > /tmp/piano-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8765/piano-studio.html >/dev/null && break; sleep 1; done
+          node tests/piano-studio.spec.cjs
